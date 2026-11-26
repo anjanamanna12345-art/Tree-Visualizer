@@ -1,0 +1,173 @@
+@charset "UTF-8";
+body{
+	
+	background-color: lightblue;
+	font-family: Arial, sans-serif;
+	text-align: center;
+}
+
+h1{
+	
+	color: darkblue;
+	font-size: 35px;
+}
+
+p{
+	color: black;
+	font-size: 20px;
+}
+Input{
+	
+	padding: 10px;
+    width: 180px;
+    font-size: 16px;
+    border: 2px solid steelblue;
+    border-radius: 5px;
+	
+}
+
+button{
+	
+	padding: 10px 20px;
+	margin: 5px;
+	background-color: steelblue;
+	color: white;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	font-size: 16px;
+	
+}
+
+button:hover{
+	background-color: darkblue;
+}
+
+
+/* Tree Visualization */
+
+#tree {
+    background-color: white;
+    border: 2px solid steelblue;
+    border-radius: 10px;
+    min-height: 200px;
+    padding: 30px;
+    overflow-x: auto;
+}
+
+.tree-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: max-content;
+}
+
+.tree-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.node-circle {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: steelblue;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border: 2px solid darkblue;
+}
+
+
+/* Tree node positioning */
+
+.tree-container {
+    display: flex;
+    justify-content: center;
+    min-width: max-content;
+}
+
+.tree-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Parent-child connection area */
+
+.tree-children {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    width: 200px;
+    margin-top: 25px;
+}
+
+/* Vertical line from parent */
+
+.tree-children::before {
+    content: "";
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 25px;
+    border-left: 2px solid darkblue;
+}
+
+/* Horizontal connecting line */
+
+.tree-children::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-top: 2px solid darkblue;
+}
+
+.tree-children.has-both::after {
+    left: 25%;
+    right: 25%;
+}
+
+.tree-children.only-left::after {
+    left: 25%;
+    right: 50%;
+}
+
+.tree-children.only-right::after {
+    left: 50%;
+    right: 25%;
+}
+
+/* Left and right child positions */
+
+.tree-slot {
+    width: 100px;
+    flex: 0 0 100px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding-top: 25px;
+}
+
+/* Vertical line to child */
+
+.tree-slot::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 25px;
+    border-left: 2px solid darkblue;
+}
+
+.tree-slot.empty::before {
+    display: none;
+}
