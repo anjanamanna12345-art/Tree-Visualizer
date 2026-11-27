@@ -230,3 +230,253 @@ function displayTree(){
     container.appendChild(show(root));
     treeArea.appendChild(container);
 }
+
+// Inorder Traversal
+
+function inorderTraversal() {
+
+    let result = [];
+
+    function traverse(current) {
+
+        if (current === null) {
+            return;
+        }
+
+        traverse(current.left);
+
+        result.push(current.value);
+
+        traverse(current.right);
+    }
+
+    traverse(root);
+
+    return result;
+}
+
+// Create Inorder Traversal button
+
+function addInorderButton() {
+
+    let treeArea = document.getElementById("tree");
+
+    let button = document.createElement("button");
+
+    button.textContent = "Inorder Traversal";
+
+    let resultArea = document.createElement("p");
+
+    resultArea.id = "traversalResult";
+
+    button.addEventListener("click", function() {
+
+        let result = inorderTraversal();
+
+        resultArea.textContent = "Inorder: " + result.join(" → ");
+
+    });
+
+    let controls = document.createElement("div");
+
+    controls.appendChild(button);
+
+    controls.appendChild(resultArea);
+
+    treeArea.parentNode.insertBefore(controls, treeArea);
+}
+
+// Run after the page loads
+
+if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", addInorderButton);
+
+} else {
+
+    addInorderButton();
+
+}
+
+// Preorder Traversal
+
+function preorderTraversal() {
+
+    let result = [];
+
+    function traverse(current) {
+
+        if (current === null) {
+            return;
+        }
+
+        result.push(current.value);
+
+        traverse(current.left);
+
+        traverse(current.right);
+    }
+
+    traverse(root);
+
+    return result;
+}
+
+// Create Preorder Traversal button
+
+function addPreorderButton() {
+
+    let treeArea = document.getElementById("tree");
+
+    let button = document.createElement("button");
+
+    button.textContent = "Preorder Traversal";
+
+    let resultArea = document.createElement("p");
+
+    resultArea.id = "preorderResult";
+
+    button.addEventListener("click", function() {
+
+        let result = preorderTraversal();
+
+        resultArea.textContent = "Preorder: " + result.join(" → ");
+
+    });
+
+    let controls = document.createElement("div");
+
+    controls.appendChild(button);
+
+    controls.appendChild(resultArea);
+
+    treeArea.parentNode.insertBefore(controls, treeArea);
+}
+
+// Run after the page loads
+
+if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", addPreorderButton);
+
+} else {
+
+    addPreorderButton();
+
+}
+
+// Postorder Traversal
+
+function postorderTraversal() {
+
+    let result = [];
+
+    function traverse(current) {
+
+        if (current === null) {
+            return;
+        }
+
+        traverse(current.left);
+
+        traverse(current.right);
+
+        result.push(current.value);
+    }
+
+    traverse(root);
+
+    return result;
+}
+
+// Create Postorder Traversal button
+
+function addPostorderButton() {
+
+    let treeArea = document.getElementById("tree");
+
+    let button = document.createElement("button");
+
+    button.textContent = "Postorder Traversal";
+
+    let resultArea = document.createElement("p");
+
+    resultArea.id = "postorderResult";
+
+    button.addEventListener("click", function() {
+
+        let result = postorderTraversal();
+
+        resultArea.textContent = "Postorder: " + result.join(" → ");
+
+    });
+
+    let controls = document.createElement("div");
+
+    controls.appendChild(button);
+
+    controls.appendChild(resultArea);
+
+    treeArea.parentNode.insertBefore(controls, treeArea);
+}
+
+// Run after the page loads
+
+if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", addPostorderButton);
+
+} else {
+
+    addPostorderButton();
+
+}
+
+
+// Reset Tree
+function resetTree() {
+
+    root = null;
+
+    displayTree();
+
+    document.getElementById("nodeValue").value = "";
+
+    document.getElementById("inorderResult").textContent = "";
+
+    document.getElementById("preorderResult").textContent = "";
+
+    document.getElementById("postorderResult").textContent = "";
+
+}
+
+// Create Reset Tree button
+function addResetButton() {
+
+    let treeArea = document.getElementById("tree");
+
+    let button = document.createElement("button");
+
+    button.textContent = "Reset Tree";
+
+    button.addEventListener("click", function() {
+        resetTree();
+    });
+
+    let controls = document.createElement("div");
+
+    controls.appendChild(button);
+
+    treeArea.parentNode.insertBefore(controls, treeArea);
+}
+
+// Run after page loads
+if (document.readyState === "loading") {
+
+    document.addEventListener("DOMContentLoaded", addResetButton);
+
+} else {
+
+    addResetButton();
+
+}
